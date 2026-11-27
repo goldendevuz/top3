@@ -51,6 +51,8 @@ services:
 
   cloudflared:
     image: cloudflare/cloudflared:latest
+    # The dashboard routes top3.uz to localhost:5173
+    network_mode: host
     command: tunnel --no-autoupdate run
     restart: always
     mem_limit: 96m
